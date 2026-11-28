@@ -1,2 +1,0 @@
-# utartkh
-My personal website
