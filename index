@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rainbow Gradient</title>
+
+    <style>
+
+        /* Basic webpage settings */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+
+            /* Rainbow background */
+            background: linear-gradient(
+                270deg,
+                red,
+                orange,
+                yellow,
+                lime,
+                cyan,
+                blue,
+                violet,
+                red
+            );
+
+            background-size: 400% 400%;
+
+            animation: rainbow 8s ease infinite;
+
+            transition: background 0.3s;
+        }
+
+        /* Rainbow animation */
+        @keyframes rainbow {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Main content */
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: white;
+            font-size: clamp(32px, 6vw, 55px);
+            text-shadow: 2px 3px 10px #00000055;
+        }
+
+        .subtitle {
+            color: white;
+            font-size: 16px;
+            text-shadow: 1px 2px 5px #00000055;
+        }
+
+        /* Control panel */
+        .control-panel {
+            width: min(90%, 380px);
+            padding: 30px;
+            border-radius: 20px;
+
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+
+            box-shadow: 0 10px 35px #00000030;
+        }
+
+        .control-panel h2 {
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .speed-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: #444;
+            font-size: 14px;
+        }
+
+        /* Speed slider */
+        input[type="range"] {
+            width: 100%;
+            cursor: pointer;
+            accent-color: #8b42e8;
+        }
+
+        .speed-value {
+            margin-top: 12px;
+            color: #6540a0;
+            font-weight: bold;
+        }
+
+        /* Buttons */
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+
+            background: #7745c4;
+            color: white;
+
+            font-size: 14px;
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #53269b;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .reset {
+            background: #555;
+        }
+
+        .reset:hover {
+            background: #333;
+        }
+
+        .presets {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .presets button {
+            padding: 9px 5px;
+            font-size: 12px;
+            background: #e8ddf7;
+            color: #54318b;
+        }
+
+        .presets button:hover {
+            background: #d1b9f3;
+        }
+
+        /* Footer */
+        footer {
+            color: white;
+            font-size: 12px;
+            text-shadow: 1px 1px 4px #00000055;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🌈 Rainbow World</h1>
+
+        <p class="subtitle">
+            Let the colours flow endlessly.
+        </p>
+
+        <div class="control-panel">
+
+            <h2>Animation Controls</h2>
+
+            <div class="speed-label">
+                <span>Animation Speed</span>
+                <span>Slow → Fast</span>
+            </div>
+
+            <input
+                type="range"
+                id="speedSlider"
+                min="1"
+                max="20"
+                value="8"
+                step="1"
+            >
+
+            <p class="speed-value" id="speedValue">
+                8 seconds
+            </p>
+
+            <div class="presets">
+
+                <button onclick="setSpeed(16)">
+                    Slow
+                </button>
+
+                <button onclick="setSpeed(8)">
+                    Normal
+                </button>
+
+                <button onclick="setSpeed(3)">
+                    Fast
+                </button>
+
+            </div>
+
+            <div class="buttons">
+
+                <button id="pauseButton" onclick="toggleAnimation()">
+                    Pause
+                </button>
+
+                <button class="reset" onclick="resetAnimation()">
+                    Reset
+                </button>
+
+            </div>
+
+        </div>
+
+        <footer>
+            Made with HTML, CSS and JavaScript ❤️
+        </footer>
+
+    </div>
+
+    <script>
+
+        const body = document.body;
+
+        const slider = document.getElementById("speedSlider");
+
+        const speedValue = document.getElementById("speedValue");
+
+        const pauseButton = document.getElementById("pauseButton");
+
+        let isPaused = false;
+
+        // Change animation speed
+        function changeSpeed() {
+
+            const speed = slider.value;
+
+            body.style.animationDuration = speed + "s";
+
+            speedValue.textContent = speed + " seconds";
+
+        }
+
+        // Listen for slider movement
+        slider.addEventListener("input", changeSpeed);
+
+        // Set preset speed
+        function setSpeed(speed) {
+
+            slider.value = speed;
+
+            changeSpeed();
+
+        }
+
+        // Pause or resume animation
+        function toggleAnimation() {
+
+            isPaused = !isPaused;
+
+            if (isPaused) {
+
+                body.style.animationPlayState = "paused";
+
+                pauseButton.textContent = "Resume";
+
+            } else {
+
+                body.style.animationPlayState = "running";
+
+                pauseButton.textContent = "Pause";
+
+            }
+
+        }
+
+        // Reset everything
+        function resetAnimation() {
+
+            slider.value = 8;
+
+            isPaused = false;
+
+            body.style.animationDuration = "8s";
+
+            body.style.animationPlayState = "running";
+
+            speedValue.textContent = "8 seconds";
+
+            pauseButton.textContent = "Pause";
+
+        }
+
+        // Initialise animation
+        changeSpeed();
+
+    </script>
+
+</body>
+</html>
